@@ -1,0 +1,122 @@
+# Configuração Upptime — Finance OS Status Page
+owner: Finance-SOS
+repo: Finance-OS-Status
+
+sites:
+  - name: Finance OS (App Web)
+    url: https://www.osfinance.com.br/
+    icon: https://www.osfinance.com.br/favicon.svg
+  - name: Finance OS (Privacidade & LGPD)
+    url: https://www.osfinance.com.br/privacidade
+    icon: https://www.osfinance.com.br/favicon.svg
+  - name: Finance OS (Digital Asset Links Android)
+    url: https://www.osfinance.com.br/.well-known/assetlinks.json
+    icon: https://www.osfinance.com.br/favicon.svg
+  - name: Finance OS (Landing Page)
+    url: https://finance-sos.github.io/Finance-OS-LP/
+    icon: https://finance-sos.github.io/Finance-OS-LP/favicon.svg
+  - name: Finance OS (Documentação)
+    url: https://finance-sos.github.io/Finance-OS-Docs/
+    icon: https://www.osfinance.com.br/favicon.svg
+
+status-website:
+  baseUrl: /Finance-OS-Status
+  logoUrl: https://raw.githubusercontent.com/Finance-SOS/Finance-OS-Status/main/assets/logo.svg
+  name: Finance OS Status
+  introTitle: "**Finance OS** — Status dos Serviços"
+  introMessage: Monitoramento contínuo em tempo real do aplicativo web, rotas LGPD, Digital Asset Links (Android), Landing Page e Documentação oficial do [Finance OS](https://www.osfinance.com.br/).
+  theme: night
+  navbar:
+    - title: Status
+      href: /Finance-OS-Status/
+    - title: Acessar App
+      href: https://www.osfinance.com.br/
+    - title: Landing Page
+      href: https://finance-sos.github.io/Finance-OS-LP/
+    - title: Documentação
+      href: https://finance-sos.github.io/Finance-OS-Docs/
+    - title: Releases APK
+      href: https://github.com/Finance-SOS/Finance-OS-Releases/releases/latest
+  robotsText: "User-agent: *\nAllow: /"
+
+i18n:
+  activeIncidents: Incidentes ativos
+  allSystemsOperational: Todos os sistemas operacionais
+  incidentReport: "Incidente #{{number}} →"
+  activeIncidentSummary: Aberto em {{date}} com {{posts}} atualizações
+  incidentTitle: Detalhes do Incidente {{number}}
+  incidentDetails: Detalhes do incidente
+  incidentFixed: Resolvido
+  incidentOngoing: Em andamento
+  incidentOpenedAt: Aberto em
+  incidentClosedAt: Resolvido em
+  incidentSubscribe: Acompanhar atualizações
+  incidentViewOnGitHub: Ver no GitHub
+  incidentCommentSummary: Publicado em {{date}} por {{author}}
+  incidentBack: ← Voltar para todos os incidentes
+  pastIncidents: Incidentes anteriores
+  pastIncidentsResolved: Resolvido em {{minutes}} minutos com {{posts}} atualizações
+  liveStatus: Status ao vivo
+  overallUptime: "Disponibilidade geral: {{uptime}}"
+  overallUptimeTitle: Disponibilidade geral
+  averageResponseTime: "Tempo médio de resposta: {{time}}ms"
+  averageResponseTimeTitle: Tempo médio de resposta
+  sevelDayResponseTime: Tempo de resposta (7 dias)
+  responseTimeMs: Tempo de resposta (ms)
+  ms: ms
+  loading: Carregando
+  navGitHub: GitHub
+  footer: Monitoramento automatizado da organização [Finance-SOS](https://github.com/Finance-SOS) com [Upptime](https://upptime.js.org)
+  rateLimitExceededTitle: Limite de taxa excedido
+  rateLimitExceededIntro: Limite da API do GitHub atingido temporariamente.
+  rateLimitExceededWhatDoesErrorMean: Tente novamente em alguns minutos ou consulte o repositório diretamente.
+  rateLimitExceededErrorHowCanFix: Você pode acompanhar o status diretamente no GitHub.
+  rateLimitExceededErrorFix: Ver repositório de status
+  rateLimitExceededGitHubRepo: Repositório Finance-OS-Status
+  errorTitle: Ocorreu um erro
+  errorIntro: Não foi possível carregar os detalhes do incidente no momento.
+  errorText: Tente recarregar a página em alguns instantes.
+  errorHome: Voltar à página de status
+  pastScheduledMaintenance: Manutenções anteriores
+  scheduledMaintenance: Manutenção programada
+  scheduledMaintenanceSummaryStarted: Iniciada em {{date}} por {{duration}} minutos
+  scheduledMaintenanceSummaryStarts: Prevista para {{date}} por {{duration}} minutos
+  startedAt: Iniciada em
+  startsAt: Prevista para
+  duration: Duração
+  durationMin: "{{duration}} minutos"
+  incidentCompleted: Concluída
+  incidentScheduled: Agendada
+  url: URL
+  status: Status
+  history: Histórico
+  responseTime: Tempo de resposta
+  uptime: Disponibilidade
+  up: Operacional
+  down: Indisponível
+  degraded: Degradado
+  responseTimeGraphAlt: Gráfico de tempo de resposta
+  responseTimeDay: 24 horas
+  responseTimeWeek: 7 dias
+  responseTimeMonth: 30 dias
+  responseTimeYear: 1 ano
+  responseTimeAll: Todo o período
+  uptimeDay: 24 horas
+  uptimeWeek: 7 dias
+  uptimeMonth: 30 dias
+  uptimeYear: 1 ano
+  uptimeAll: Todo o período
+  liveStatusHtmlComment: "<big>Status ao vivo</big>"
+  degradedPerformance: Desempenho degradado
+  completeOutage: Indisponibilidade total
+  partialOutage: Indisponibilidade parcial
+  lastUpdated: Atualizado em
+
+workflowSchedule:
+  graphs: "0 0 * * *"
+  responseTime: "0 */6 * * *"
+  staticSite: "0 1 * * *"
+  summary: "0 0 * * *"
+  updateTemplate: "0 0 * * *"
+  updates: "0 3 * * *"
+  uptime: "*/5 * * * *"
