@@ -19,7 +19,7 @@
 
 <!--live status--> **Todos os sistemas operacionais**
 
-Os indicadores ao vivo são preenchidos automaticamente após a primeira execução do workflow `Uptime CI`.
+> Monitoramento automático 24/7 via GitHub Actions: checagem de disponibilidade a cada **5 minutos** (`Uptime CI`) e medição de latência, geração de gráficos e atualização da Status Page automaticamente a cada **1 hora** (`Response Time CI` → `Graphs CI` → `Summary CI` → `Static Site CI`).
 
 ## 📊 Serviços Monitorados
 
@@ -39,10 +39,13 @@ Os indicadores ao vivo são preenchidos automaticamente após a primeira execuç
 
 ---
 
-## ⚙️ Como ativar no GitHub (Setup único)
+<details>
+<summary>⚙️ Como funciona a automação no GitHub Actions</summary>
 
-1. Crie o repositório público `Finance-SOS/Finance-OS-Status` e faça push deste conteúdo para `main`.
-2. Em **Settings → Actions → General → Workflow permissions**, selecione **Read and write permissions**.
-3. Crie um Personal Access Token (`repo` + `workflow`) e salve como secret `GH_PAT` em **Settings → Secrets and variables → Actions** (necessário para o Upptime commitar histórico e publicar na branch `gh-pages`).
-4. Em **Settings → Pages**, configure **Source: Deploy from a branch → `gh-pages` / `/ (root)`**.
-5. Em **Actions**, dispare manualmente `Uptime CI` e `Static Site CI` uma vez para gerar a primeira versão imediatamente.
+- **Uptime CI**: verifica disponibilidade a cada 5 minutos (`*/5 * * * *`) e abre/fecha incidentes automaticamente.
+- **Response Time CI**: mede latência a cada 1 hora (`0 * * * *`) e dispara o pipeline em cadeia.
+- **Graphs CI**: gera os gráficos PNG (`graphs/<serviço>/response-time*.png`) com histórico completo (`fetch-depth: 0`) logo após cada medição.
+- **Summary CI**: atualiza esta tabela e os endpoints JSON em `api/` logo após os gráficos.
+- **Static Site CI**: recompila e publica a Status Page na branch `gh-pages` automaticamente.
+
+</details>

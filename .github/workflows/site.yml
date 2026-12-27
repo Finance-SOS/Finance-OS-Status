@@ -2,7 +2,10 @@ name: Static Site CI
 
 on:
   schedule:
-    - cron: "0 1 * * *"
+    - cron: "0 */6 * * *"
+  workflow_run:
+    workflows: ["Summary CI"]
+    types: [completed]
   push:
     branches: [main]
     paths:
@@ -18,12 +21,14 @@ permissions:
 jobs:
   release:
     name: Build and Deploy Status Site
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.head_ref }}
+          ref: main
+          fetch-depth: 0
           token: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
       - name: Build and Deploy Upptime Status Page
         uses: upptime/uptime-monitor@master
